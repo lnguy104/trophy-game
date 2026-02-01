@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trophy Game</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; max-width: 720px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin: 12px 0; }
+    label { display:block; margin: 10px 0 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .preview { font-size: 18px; line-height: 1.4; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc; background: #f6f6f6; cursor: pointer; }
+    button:hover { background: #eee; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>🏆 Trophy Game</h1>
+  <p><small>This updates live as the user plays.</small></p>
+
+  <div class="card">
+    <h2>Customize Your Trophy</h2>
+
+    <label>Reward type</label>
+    <select id="reward">
+      <option>Best of</option>
+      <option>Most likely to</option>
+      <option>Funniest</option>
+      <option>Most improved</option>
+    </select>
+
+    <label>Fill in the blank</label>
+    <input id="topic" placeholder="e.g. showing up late" />
+
+    <label>Trophy color</label>
+    <select id="color">
+      <option>Gold</option>
+      <option>Silver</option>
+      <option>Rose Gold</option>
+      <option>Blue</option>
+    </select>
+
+    <label>Who is this for?</label>
+    <select id="who">
+      <option>Myself</option>
+      <option>Someone else</option>
+    </select>
+
+    <label>Presented to (optional)</label>
+    <input id="name" placeholder="Name" />
+  </div>
+
+  <div class="card">
+    <h2>Live Preview</h2>
+    <div id="preview" class="preview"></div>
+  </div>
+
+  <script>
+    const reward = document.getElementById("reward");
+    const topic = document.getElementById("topic");
+    const color = document.getElementById("color");
+    const who = document.getElementById("who");
+    const name = document.getElementById("name");
+    const preview = document.getElementById("preview");
+
+    function update() {
+      preview.innerHTML = `
+        <strong>${reward.value} ${topic.value || "_____"}</strong><br>
+        Color: ${color.value}<br>
+        ${who.value === "Someone else" ? "Presented to: " + (name.value || "_____") : "For: Myself"}
+      `;
+    }
+
+    document.addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>
